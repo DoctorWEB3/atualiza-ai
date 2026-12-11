@@ -1,0 +1,35 @@
+{
+  "name": "api-indices-br",
+  "version": "0.1.0",
+  "private": true,
+  "description": "API paga por consulta (x402) de índices, correção monetária e juros do Brasil",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit",
+    "ingest": "tsx scripts/ingest.ts",
+    "client:pay": "tsx scripts/client-pay.ts"
+  },
+  "dependencies": {
+    "@x402/core": "2.34.0",
+    "@x402/evm": "2.34.0",
+    "@x402/next": "2.34.0",
+    "@x402/stellar": "2.34.0",
+    "@x402/paywall": "2.34.0",
+    "@x402/fetch": "2.34.0",
+    "decimal.js": "^10.4.3",
+    "next": "^16.5.1",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0",
+    "zod": "^3.25.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "@types/react": "^19.1.0",
+    "tsx": "^4.20.0",
+    "typescript": "^5.8.0",
+    "vitest": "^3.2.0"
+  }
+}
