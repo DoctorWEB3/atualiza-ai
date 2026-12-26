@@ -1328,3 +1328,95 @@ input[type="date"].input::-webkit-calendar-picker-indicator {
   width: 14px;
   height: 14px;
 }
+
+/* ==========================================================================
+   Página de instruções para agentes
+   ========================================================================== */
+
+.doc {
+  max-width: 860px;
+  padding-top: calc(var(--header-h) + 40px);
+  padding-bottom: 72px;
+}
+.doc-nota {
+  margin-bottom: 32px;
+  color: var(--text-muted);
+  font-size: 14px;
+}
+.doc a {
+  color: var(--emerald);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.doc article > * + * {
+  margin-top: 16px;
+}
+.doc h1 {
+  font-size: 30px;
+  line-height: 1.2;
+}
+.doc article > h2 {
+  margin-top: 48px;
+  font-size: 22px;
+}
+.doc ul,
+.doc ol {
+  padding-left: 24px;
+}
+.doc li + li {
+  margin-top: 6px;
+}
+.doc blockquote {
+  margin-inline: 0;
+  padding: 12px 16px;
+  border-left: 3px solid var(--warn);
+  background: var(--surface);
+}
+.doc code {
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+.doc :not(pre) > code {
+  padding: 2px 5px;
+  border-radius: 5px;
+  background: var(--surface-2);
+}
+.doc-code {
+  position: relative;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--bg-elev);
+}
+.doc-code .code-copy {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  background: var(--surface-2);
+}
+.doc-code pre {
+  margin: 0;
+  padding: 48px 16px 16px;
+  overflow-x: auto;
+}
+.doc-code pre code {
+  overflow-wrap: normal;
+}
+.doc-tabela {
+  overflow-x: auto;
+}
+.doc-tabela table {
+  width: 100%;
+  min-width: 560px;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+.doc-tabela th,
+.doc-tabela td {
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--border);
+  text-align: left;
+  vertical-align: top;
+}
+.doc-tabela code {
+  overflow-wrap: normal;
+}

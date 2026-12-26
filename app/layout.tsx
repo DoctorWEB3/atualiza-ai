@@ -1,20 +1,17 @@
 import type { Metadata, Viewport } from "next";
 import { Inter, JetBrains_Mono } from "next/font/google";
 import { MARCA } from "./_components/marca";
+import { SITE } from "@/lib/site";
 import "./globals.css";
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter", display: "swap" });
 const mono = JetBrains_Mono({ subsets: ["latin"], variable: "--font-jetbrains", display: "swap" });
 
-const site = process.env.VERCEL_PROJECT_PRODUCTION_URL
-  ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
-  : "http://localhost:3000";
-
 const descricao =
   "Correção monetária, Taxa Legal, Selic, TR, poupança e PTAX com séries oficiais do Banco Central. API para agentes de IA, paga por chamada via x402 em USDC na Stellar.";
 
 export const metadata: Metadata = {
-  metadataBase: new URL(site),
+  metadataBase: new URL(SITE),
   title: `${MARCA} · Correção monetária oficial para agentes de IA`,
   description: descricao,
   openGraph: {

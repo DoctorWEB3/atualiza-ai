@@ -1,3 +1,4 @@
+import { onboarding } from "./agentes";
 import { INDICES_PRECO, SERIES, serieLiberada } from "./series/config";
 import { PRECOS, REDE } from "./x402";
 
@@ -6,6 +7,7 @@ export function documentacao(base: string) {
     nome: "API de índices e atualização monetária (Brasil)",
     descricao: "Séries oficiais do Banco Central e cálculos de correção monetária, juros e PTAX com memória de cálculo. Pagamento por chamada via x402 (USDC).",
     rede_pagamento: REDE,
+    onboarding: onboarding(),
     rotas: [
       {
         metodo: "POST",

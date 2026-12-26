@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
+import { URL_INSTRUCOES } from "@/lib/site";
 import { formasDePagamento, PRECOS } from "@/lib/x402";
 
 // Manifesto para descoberta por agentes: quais recursos são pagos, quanto e onde pagar.
@@ -19,5 +20,6 @@ export async function GET(req: NextRequest) {
       recurso("/api/ptax", "GET", PRECOS.ptax, "Cotação PTAX e conversão"),
     ],
     docs: `${base}/api/docs`,
+    instructions: URL_INSTRUCOES,
   });
 }

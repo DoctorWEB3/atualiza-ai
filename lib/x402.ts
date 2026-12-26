@@ -3,6 +3,7 @@ import { HTTPFacilitatorClient, x402ResourceServer } from "@x402/core/server";
 import { ExactEvmScheme } from "@x402/evm/exact/server";
 import { ExactStellarScheme } from "@x402/stellar/exact/server";
 import { withX402 } from "@x402/next";
+import { URL_INSTRUCOES } from "./site";
 
 type Handler = (req: NextRequest) => Promise<NextResponse>;
 
@@ -66,7 +67,7 @@ export function pago(handler: Handler, preco: string, descricao: string): Handle
       return NextResponse.json({ erro: "Pagamento não configurado: defina PAY_TO_STELLAR e/ou PAY_TO_BASE." }, { status: 503 });
     }
     try {
-      protegido ??= withX402(handler, { accepts, description: descricao, mimeType: "application/json" }, resourceServer());
+      protegido ??= withX402(handler, { accepts, description: `${descricao}. Setup: ${URL_INSTRUCOES}`, mimeType: "application/json" }, resourceServer());
       return await protegido(req);
     } catch (e) {
       console.error("x402:", e);

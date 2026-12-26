@@ -8,6 +8,7 @@ API paga por chamada, feita para agentes de IA: séries oficiais do Banco Centra
 | `/api/indices` | GET | US$ 0,002 | Série oficial por período |
 | `/api/ptax` | GET | US$ 0,002 | PTAX (USD/EUR, compra/venda) e conversão |
 | `/api/docs`, `/api/health`, `/.well-known/x402` | GET | grátis | Documentação, situação das séries, manifesto x402 |
+| `/llms.txt`, `/agentes` | GET | grátis | Instruções para o agente do consumidor (texto e página), geradas de `content/agentes.md` |
 
 A cobrança só é liquidada quando a resposta é bem-sucedida (status < 400): erro de entrada ou falta de dado não cobra o agente.
 
@@ -17,7 +18,7 @@ A cobrança só é liquidada quando a resposta é bem-sucedida (status < 400): e
 - `civil_lei_14905` — IPCA + Taxa Legal (arts. 389 e 406 do CC), desde 30/08/2024.
 - `selic_diaria` — Selic capitalizada por dia útil (base 252, truncamentos da B3).
 - `selic_tributaria` — juros de tributo federal (Selic do mês seguinte ao vencimento até o anterior ao pagamento + 1%) e multa de 0,33%/dia até 20%.
-- `selic_simples` — soma simples da Selic mensal (critério judicial).
+- `selic_simples` — soma simples da Selic mensal (critério judicial). O mês corrente entra com o valor parcial do BCB e a resposta avisa.
 - `fazenda_publica` — EC 113/2021: Selic até 08/2025; depois IPCA-15 + Taxa Legal.
 - `tr` — `ancora: "final"` (padrão, igual à Calculadora do Cidadão) ou `"inicial"` (B3).
 - `poupanca` — crédito só no aniversário; regra antiga até 03/05/2012, nova depois.
@@ -37,7 +38,7 @@ curl -X POST https://SEU-DOMINIO/api/atualizar -H "content-type: application/jso
 
 ```bash
 npm install
-npm run ingest              # baixa as séries do Banco Central para data/series
+npm run ingest              # atualiza data/series (só o que falta; -- --full baixa o histórico inteiro)
 cp .env.example .env.local  # preencha os endereços de recebimento
 npm run dev
 ```
@@ -59,8 +60,8 @@ A chave secreta fica só no seu terminal; nunca no repositório nem na Vercel.
 ## Publicar na Vercel
 
 1. Suba o projeto para um repositório no GitHub (com `data/series` preenchida pelo `npm run ingest`).
-2. Importe na Vercel e configure as variáveis do `.env.example`.
-3. O GitHub Actions (`.github/workflows/ingest.yml`) atualiza as séries em dias úteis e faz commit; a Vercel publica de novo sozinha. Rode-o uma vez manualmente em *Actions → Run workflow*.
+2. Importe na Vercel e configure as variáveis do `.env.example`. Com domínio próprio, defina também `URL_PUBLICA` (ex.: `https://seu-dominio`): é o endereço das instruções enviado aos agentes.
+3. O GitHub Actions (`.github/workflows/ingest.yml`) atualiza as séries duas vezes por dia útil, consultando cada uma só quando pode haver dado novo (`novoDadoAposDias` em `lib/series/config.ts`), e faz commit do que deu certo, mesmo se alguma falhar; a Vercel publica de novo sozinha. Rode-o uma vez manualmente em *Actions → Run workflow*.
 4. **Cobrança real exige o plano Pro da Vercel** (o Hobby é só para uso não comercial).
 
 Para cobrar de verdade: `X402_REDE=mainnet`, endereços da mainnet e um facilitador de mainnet (por exemplo, o Built on Stellar/OpenZeppelin Channels em `FACILITATOR_STELLAR_URL` com a chave em `FACILITATOR_STELLAR_API_KEY`).

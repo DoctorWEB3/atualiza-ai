@@ -55,6 +55,9 @@ export function Hero({ precoAtualizar }: { precoAtualizar: string }) {
               Testar a API
               <IconArrowRight />
             </a>
+            <a href="/agentes" className="btn btn-secondary">
+              Instruções para agentes
+            </a>
           </div>
           <div className="hero-meta">
             <span>
