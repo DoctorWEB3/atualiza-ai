@@ -9,9 +9,9 @@ export async function GET() {
   const s = seriesProducao();
   const series = SERIES.map((x) => {
     try {
-      return { id: x.id, liberada: serieLiberada(x.id), ultimo: s.ultimo(x.id)?.data ?? null, atualizado_em: s.atualizadoEm(x.id) };
+      return { id: x.id, liberada: serieLiberada(x.id), ultimo: s.ultimaData(x.id) ?? null, atualizado_em: s.atualizadoEm(x.id), bcb_fora_do_ar_desde: s.falhaDesde(x.id) ?? null };
     } catch {
-      return { id: x.id, liberada: serieLiberada(x.id), ultimo: null, atualizado_em: null };
+      return { id: x.id, liberada: serieLiberada(x.id), ultimo: null, atualizado_em: null, bcb_fora_do_ar_desde: s.falhaDesde(x.id) ?? null };
     }
   });
   return NextResponse.json({ status: "ok", rede: REDE, series });

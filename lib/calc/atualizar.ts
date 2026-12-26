@@ -169,14 +169,14 @@ export function atualizar(series: Series, bruto: unknown): Resultado {
       checarOrdem(e.data_vencimento, e.data_pagamento);
       const j = jurosSelicTributaria(series, e.data_vencimento, e.data_pagamento);
       const multa = e.incluir_multa ? multaMoraTributaria(diasCorridos(e.data_vencimento, e.data_pagamento)) : new Decimal(0);
-      return montar("selic_tributaria", e.valor, UM, j.percentual, multa, [], j.memoria, [],
+      return montar("selic_tributaria", e.valor, UM, j.percentual, multa, [], j.memoria, j.avisos,
         "Juros: Selic mensal do mês seguinte ao vencimento até o anterior ao pagamento + 1% no mês do pagamento; multa de 0,33% ao dia, limitada a 20% (Lei 9.430/96, art. 61).");
     }
     case "selic_simples": {
       checarOrdem(e.data_inicial, e.data_final);
       const meses = mesesEntre(somarMeses(mesDe(e.data_inicial), 1), mesDe(e.data_final));
       const s = somaSelicMensal(series, meses);
-      return montar("selic_simples", e.valor, UM.plus(s.percentual.div(CEM)), new Decimal(0), new Decimal(0), s.memoria, [], [],
+      return montar("selic_simples", e.valor, UM.plus(s.percentual.div(CEM)), new Decimal(0), new Decimal(0), s.memoria, [], s.avisos,
         "Soma simples da Selic mensal do mês seguinte ao inicial até o mês final, inclusive (critério judicial: correção e juros numa só taxa).");
     }
     case "fazenda_publica": {
@@ -188,7 +188,8 @@ export function atualizar(series: Series, bruto: unknown): Resultado {
       // Fase 1: Selic simples do mês seguinte à competência até ago/2025.
       const fimSelic = mesConta < "2025-09" ? mesConta : "2025-08";
       const iniSelic = somarMeses(comp, 1);
-      const s = iniSelic <= fimSelic ? somaSelicMensal(series, mesesEntre(iniSelic, fimSelic)) : { percentual: new Decimal(0), memoria: [] };
+      const s = iniSelic <= fimSelic ? somaSelicMensal(series, mesesEntre(iniSelic, fimSelic)) : { percentual: new Decimal(0), memoria: [], avisos: [] };
+      avisos.push(...s.avisos);
       let fator = UM.plus(s.percentual.div(CEM));
       let memC = s.memoria;
       let jurosPct = new Decimal(0);

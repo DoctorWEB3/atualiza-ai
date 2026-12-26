@@ -26,6 +26,11 @@ export class ErroDados extends Error {
   status = 422;
 }
 
+/** O dado falta porque o Banco Central está fora do ar. Como todo status >= 400, não é cobrado. */
+export class ErroIndisponivel extends Error {
+  status = 503;
+}
+
 function partes(d: DataISO): [number, number, number] {
   return [Number(d.slice(0, 4)), Number(d.slice(5, 7)), Number(d.slice(8, 10))];
 }
@@ -75,6 +80,11 @@ export function somarMesesData(d: DataISO, n: number): DataISO {
 export function somarDias(d: DataISO, n: number): DataISO {
   const t = Date.parse(d + "T00:00:00Z") + n * 86_400_000;
   return new Date(t).toISOString().slice(0, 10);
+}
+
+/** Data em Brasília (UTC−3, sem horário de verão desde 2019) de um instante. */
+export function dataBrasilia(t: Date): DataISO {
+  return new Date(t.getTime() - 3 * 3_600_000).toISOString().slice(0, 10);
 }
 
 export function diasCorridos(ini: DataISO, fim: DataISO): number {

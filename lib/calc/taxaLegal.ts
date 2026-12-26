@@ -19,6 +19,7 @@ export function taxaLegalDeFatores(fatorSelic: Decimal.Value, variacaoDeducaoPct
 export function fatorSelicMes(series: Series, mes: Mes): Decimal {
   const ini = `${mes}-01`;
   const fim = `${somarMeses(mes, 1)}-01`;
+  series.exigirDiasUteis("selic_anual", ini, fim);
   let f = UM;
   for (const { valor } of series.diarios("selic_anual", ini, fim)) {
     f = f.mul(arredondar(fatorDeTaxa(valor).pow(new Decimal(1).div(252)), 8));
